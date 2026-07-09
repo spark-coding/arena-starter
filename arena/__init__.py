@@ -1,0 +1,1 @@
+"""Spark Arena student API."""
