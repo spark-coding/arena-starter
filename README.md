@@ -21,3 +21,8 @@ Back on the class arena page, either paste your code into the editor, or —
 if you keep this folder in a **public GitHub repo** — paste your repo link
 into the 🔗 bar once, and every Fight will fetch your latest push
 (keep your bot's file named `my_bot.py` at the top of the repo).
+
+## When the arena gets new features
+
+Run `python3 update.py` — it fetches the newest game files (API,
+autocomplete hints, this README). Your `my_bot.py` is never touched.
