@@ -23,6 +23,7 @@ HEADINGS = ("up", "right", "down", "left")
 _DELTAS = {"up": (0, -1), "right": (1, 0), "down": (0, 1), "left": (-1, 0)}
 
 _LOG_BUFFER: list[str] = []
+_MAX_LOG_LINES = 200  # a runaway log()/print() loop can't balloon the match
 
 
 def log(*things) -> None:
@@ -32,6 +33,13 @@ def log(*things) -> None:
 
         log("I feel boxed in! Open squares:", 12)
     """
+    n = len(_LOG_BUFFER)
+    if n >= _MAX_LOG_LINES:
+        if n == _MAX_LOG_LINES:
+            _LOG_BUFFER.append(
+                f"… log stopped — more than {_MAX_LOG_LINES} lines this move "
+                f"(are you calling log() or print() inside a loop?)")
+        return
     _LOG_BUFFER.append(" ".join(str(t) for t in things))
 
 
