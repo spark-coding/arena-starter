@@ -94,7 +94,7 @@ class State:
     """Everything your bot can see this tick. Type `state.` for ideas!"""
 
     def __init__(self, tick: int, width: int, height: int,
-                 you: Player, others: list[Player], walls: set):
+                 you: Player, others: list[Player], walls: set[tuple[int, int]]):
         #: How many ticks the match has run (starts at 0).
         self.tick = tick
         #: Board size in squares.
@@ -107,7 +107,7 @@ class State:
         self.others = others
         #: Every square that is already a wall (all trails, all heads).
         #: A set of (x, y) pairs — don't modify it.
-        self.walls = walls
+        self.walls: set[tuple[int, int]] = walls
 
     #: The three moves you can return, handy for loops:
     #: `for move in state.moves:`
@@ -124,7 +124,7 @@ class State:
         """True if the square (x, y) is on the board and has no wall in it."""
         return self.is_inside(x, y) and (x, y) not in self.walls
 
-    def cell_ahead(self, move: str = "straight") -> tuple:
+    def cell_ahead(self, move: str = "straight") -> tuple[int, int]:
         """The (x, y) square you would land on if you made this move."""
         h = heading_after(self.you.heading, move)
         dx, dy = _DELTAS[h]
