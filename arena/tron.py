@@ -49,6 +49,18 @@ def _drain_logs() -> list[str]:
     return out
 
 
+#: Curated field docs for the editor's fallback autocomplete (the real brain is
+#: basedpyright reading this file's source, so these can't silently drift).
+STATE_FIELDS = {
+    "tick": "how many ticks the match has run",
+    "width": "board width in squares",
+    "height": "board height in squares",
+    "you": "your bot — .x, .y, .heading, .alive",
+    "others": "list of rival bots still driving",
+    "walls": "set of every walled (x, y)",
+}
+
+
 def heading_after(heading: str, move: str) -> str:
     """The direction you'd be facing after a move.
 
